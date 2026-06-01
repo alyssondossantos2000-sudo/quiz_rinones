@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Riñones 🫘</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d0d0f;--card:#18181f;--border:#2d2d3f;--pink:#f472b6;--rose:#fb7185;--light-pink:#fbb6ce;--purple:#a78bfa;--light-purple:#c4b5fd;--green:#34d399;--red:#f87171;--text:#f0e6ff;--muted:#8b8ba7}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;position:relative}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 80% 60% at 10% 20%,rgba(244,114,182,0.08) 0%,transparent 60%),radial-gradient(ellipse 60% 80% at 90% 80%,rgba(167,139,250,0.07) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 50% 50%,rgba(251,113,133,0.05) 0%,transparent 70%)}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:0.025}
+@keyframes orbPulse{0%,100%{opacity:var(--op);transform:scale(1)}50%{opacity:calc(var(--op)*1.4);transform:scale(1.08)}}
+@keyframes bowFloat{0%{transform:translateY(0) rotate(var(--r0))}33%{transform:translateY(-12px) rotate(var(--r1))}66%{transform:translateY(6px) rotate(var(--r2))}100%{transform:translateY(0) rotate(var(--r0))}}
+@keyframes sparkleTwinkle{0%,100%{opacity:0;transform:scale(0.5)}50%{opacity:1;transform:scale(1)}}
+@keyframes diamondDrift{0%{transform:rotate(0deg) translateY(0)}50%{transform:rotate(180deg) translateY(-8px)}100%{transform:rotate(360deg) translateY(0)}}
+@keyframes cornerWiggle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes tabEmojiIdle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes tabEmojiActive{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes particleFly{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--px),var(--py)) scale(0)}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 8px 2px var(--gc)}50%{box-shadow:0 0 20px 6px var(--gc)}}
+.orb{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;animation:orbPulse var(--dur) var(--delay) ease-in-out infinite}
+.emoji-float{position:fixed;pointer-events:none;z-index:0;font-size:var(--sz);opacity:var(--op);animation:bowFloat var(--dur) var(--delay) ease-in-out infinite;user-select:none}
+.sparkle-svg{position:fixed;pointer-events:none;z-index:0;animation:sparkleTwinkle var(--dur) var(--delay) ease-in-out infinite}
+.diamond{position:fixed;pointer-events:none;z-index:0;width:8px;height:8px;background:var(--pink);opacity:0.18;transform:rotate(45deg);animation:diamondDrift var(--dur) var(--delay) ease-in-out infinite}
+.screen{display:none;position:relative;z-index:1;min-height:100vh;padding:32px 16px;animation:fadeIn 0.4s ease}
+.screen.active{display:block}
+.container{max-width:740px;margin:0 auto}
+.card-wrap{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:40px 36px;position:relative;overflow:hidden}
+.corner-emoji{position:absolute;top:14px;left:16px;font-size:28px;animation:cornerWiggle 2.5s ease-in-out infinite;filter:drop-shadow(0 2px 8px rgba(244,114,182,0.45));user-select:none}
+.start-title{font-family:'Playfair Display',serif;font-size:2.3rem;font-weight:900;background:linear-gradient(135deg,var(--pink),var(--rose),var(--light-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2;margin:40px 0 12px}
+.deco-line{width:60px;height:3px;background:linear-gradient(90deg,var(--pink),var(--rose));border-radius:2px;margin:0 0 20px}
+.start-desc{color:#c0b0d0;font-size:1rem;line-height:1.65;margin-bottom:24px;font-weight:300}
+.pill{display:inline-block;background:rgba(244,114,182,0.1);border:1px solid rgba(244,114,182,0.3);color:var(--light-pink);border-radius:99px;padding:4px 14px;font-size:0.78rem;font-weight:500;margin:3px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;border:none;position:relative;transition:transform 0.15s,filter 0.15s}
+.btn:active{transform:scale(0.97)}
+.btn-primary{background:linear-gradient(135deg,var(--pink),var(--rose));color:#fff}
+.btn-primary:hover{filter:brightness(1.1)}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--muted)}
+.btn-ghost:hover{border-color:var(--pink);color:var(--light-pink)}
+.btn-purple{background:transparent;border:1px solid rgba(167,139,250,0.4);color:var(--light-purple)}
+.progress-wrap{margin-bottom:20px}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:0.82rem;color:var(--muted)}
+.progress-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--rose));border-radius:3px;transition:width 0.5s ease}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:0.72rem;font-weight:600;margin-left:6px}
+.badge-section{background:rgba(244,114,182,0.15);color:var(--light-pink);border:1px solid rgba(244,114,182,0.3)}
+.badge-tema{background:rgba(167,139,250,0.12);color:var(--light-purple);border:1px solid rgba(167,139,250,0.25);font-size:0.75rem;margin:0 0 16px;display:inline-block;padding:4px 12px;border-radius:99px}
+.q-text{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;line-height:1.6;margin-bottom:20px}
+.vinheta{background:rgba(244,114,182,0.06);border-left:3px solid var(--pink);border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:18px;font-size:0.88rem;color:#d0b8e0;line-height:1.6}
+.options{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.option-btn{display:flex;align-items:flex-start;gap:12px;background:rgba(45,45,63,0.4);border:1px solid var(--border);border-radius:12px;padding:13px 16px;cursor:pointer;text-align:left;font-family:'DM Sans',sans-serif;font-size:0.88rem;color:var(--text);transition:border-color 0.2s,background 0.2s;width:100%}
+.option-btn:hover:not(:disabled){border-color:var(--pink);background:rgba(244,114,182,0.06)}
+.option-btn:disabled{cursor:default}
+.option-btn.correct{border-color:var(--green);background:rgba(52,211,153,0.08);color:var(--green)}
+.option-btn.wrong{border-color:var(--red);background:rgba(248,113,113,0.08);color:var(--red)}
+.option-btn.revealed{border-color:var(--green);background:rgba(52,211,153,0.06);color:var(--green)}
+.option-letter{width:26px;height:26px;border-radius:50%;background:rgba(244,114,182,0.12);border:1px solid rgba(244,114,182,0.3);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8rem;flex-shrink:0;color:var(--light-pink)}
+.option-btn.correct .option-letter{background:rgba(52,211,153,0.2);border-color:var(--green);color:var(--green)}
+.option-btn.wrong .option-letter{background:rgba(248,113,113,0.2);border-color:var(--red);color:var(--red)}
+.option-btn.revealed .option-letter{background:rgba(52,211,153,0.2);border-color:var(--green);color:var(--green)}
+.explanation{display:none;background:rgba(167,139,250,0.07);border:1px solid rgba(167,139,250,0.2);border-radius:12px;padding:16px;font-size:0.86rem;line-height:1.65;color:#d8cef0;animation:fadeIn 0.35s ease}
+.explanation.visible{display:block}
+.explanation strong{color:var(--light-pink)}
+.feedback-dontknow{background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.3);border-radius:10px;padding:10px 14px;font-size:0.84rem;color:var(--light-purple);margin-top:10px;display:none;animation:fadeIn 0.3s ease}
+.feedback-dontknow.visible{display:block}
+.return-pill{position:fixed;top:16px;right:16px;z-index:100;background:rgba(24,24,31,0.95);border:1px solid var(--purple);color:var(--light-purple);padding:7px 14px;border-radius:99px;font-size:0.78rem;font-weight:600;cursor:pointer;display:none;backdrop-filter:blur(8px)}
+.return-pill.visible{display:block}
+.card-shake{animation:shake 0.35s ease}
+.ring-wrap{display:flex;justify-content:center;margin:24px 0 32px}
+.ring-wrap svg{filter:drop-shadow(0 0 12px rgba(244,114,182,0.4))}
+.res-emoji{font-size:2.4rem;text-align:center;display:block;margin-bottom:8px}
+.res-title{font-family:'Playfair Display',serif;font-weight:900;font-size:1.8rem;text-align:center;background:linear-gradient(135deg,var(--pink),var(--light-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+.res-sub{text-align:center;color:var(--muted);font-size:0.9rem;margin-bottom:30px}
+.tab-cards{display:flex;gap:12px;margin-bottom:24px}
+.tab-card{flex:1;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 12px;cursor:pointer;text-align:center;transition:transform 0.25s,border-color 0.25s}
+.tab-card:hover{transform:translateY(-2px)}
+.tab-card.active-tab{transform:translateY(-4px)}
+.tab-card.active-tab.tab-green{border-color:var(--green)}
+.tab-card.active-tab.tab-red{border-color:var(--red)}
+.tab-card.active-tab.tab-purple{border-color:var(--purple)}
+.tab-emoji{font-size:1.6rem;display:block;animation:tabEmojiIdle 2.5s ease-in-out infinite}
+.tab-card.active-tab .tab-emoji{animation:tabEmojiActive 0.4s ease}
+.tab-label{font-size:0.78rem;color:var(--muted);margin-top:6px;font-weight:500}
+.tab-count{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700}
+.tab-green .tab-count{color:var(--green)}
+.tab-red .tab-count{color:var(--red)}
+.tab-purple .tab-count{color:var(--purple)}
+.tab-content{display:none;animation:fadeIn 0.3s ease}
+.tab-content.active{display:block}
+.tab-top-btn{margin-bottom:16px}
+.q-item{background:rgba(45,45,63,0.3);border:1px solid var(--border);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.q-item-header{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;cursor:pointer;font-size:0.88rem}
+.q-item-header:hover{background:rgba(244,114,182,0.04)}
+.q-item-num{font-weight:600;color:var(--light-pink);margin-right:8px;flex-shrink:0}
+.q-item-text{flex:1;line-height:1.4;color:#d0c0e0}
+.q-item-chevron{color:var(--muted);font-size:0.8rem;flex-shrink:0;transition:transform 0.2s}
+.q-item.open .q-item-chevron{transform:rotate(180deg)}
+.q-item-body{display:none;padding:0 16px 16px;border-top:1px solid var(--border)}
+.q-item.open .q-item-body{display:block}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:0.75rem;font-weight:600;margin:8px 0}
+.chip-green{background:rgba(52,211,153,0.15);color:var(--green);border:1px solid rgba(52,211,153,0.3)}
+.chip-red{background:rgba(248,113,113,0.15);color:var(--red);border:1px solid rgba(248,113,113,0.3)}
+.q-vinheta{font-size:0.82rem;color:var(--muted);margin:8px 0;padding:8px 12px;background:rgba(244,114,182,0.04);border-left:2px solid var(--pink);border-radius:0 8px 8px 0}
+.q-expl{font-size:0.84rem;line-height:1.65;color:#d0c0e0;margin:10px 0;padding:10px 14px;border-left:3px solid var(--pink);background:rgba(244,114,182,0.04);border-radius:0 8px 8px 0}
+.learn-aula{background:rgba(167,139,250,0.05);border-left:3px solid var(--purple);border-radius:0 10px 10px 0;padding:14px;margin:12px 0;font-size:0.84rem;line-height:1.7}
+.learn-aula .aula-title{font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;color:var(--light-purple);display:block;margin-bottom:10px}
+.learn-aula ul{margin-left:16px;color:#d0c0e0}
+.learn-aula li{margin-bottom:6px}
+.learn-aula strong{color:var(--light-pink)}
+.learn-aula em{color:var(--light-purple)}
+.dica-prova{background:rgba(244,114,182,0.08);border:1px dashed rgba(244,114,182,0.35);border-radius:8px;padding:8px 12px;margin:10px 0;font-size:0.82rem;color:var(--light-pink)}
+.slide-ref{color:var(--muted);font-size:0.78rem;margin-top:8px}
+.res-footer-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;justify-content:center}
+footer{text-align:center;padding:24px;color:var(--pink);font-family:'Playfair Display',serif;font-weight:700;font-size:13px;position:relative;z-index:1}
+</style>
+</head>
+<body>
+<button class="return-pill" id="returnPill" onclick="backToResults()">← <span id="returnPillLabel">Volver</span></button>
+<div class="screen active" id="screenStart">
+<div class="container" style="padding-top:40px">
+<div class="card-wrap">
+  <span class="corner-emoji">🪱</span>
+  <div class="start-title">Intestinos<br>Delgado & Grueso</div>
+  <div class="deco-line"></div>
+  <p class="start-desc">Quiz de Anatomía II — Configuración interna y externa, fascias, hilio renal, nefrona, vascularización y relaciones anatómicas de los riñones. 2° semestre.</p>
+  <div><span class="pill">🫧 20 preguntas</span><span class="pill">🪷 Nivel intermediario</span><span class="pill">💉 2° semestre</span><span class="pill">✨ Con explicaciones</span></div>
+  <div style="margin-top:28px"><button class="btn btn-primary" onclick="fireParticles(this,true,'pink');startQuiz()">🎀 Comenzar Quiz</button></div>
+</div></div></div>
+<div class="screen" id="screenQuestion">
+<div class="container">
+<div class="progress-wrap">
+  <div class="progress-top"><span id="progressLabel">Pregunta 1 de 20</span><span><span class="badge badge-section" id="badgeSection">Objetiva</span></span></div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:5%"></div></div>
+</div>
+<div class="card-wrap" id="questionCard">
+  <span class="corner-emoji" id="qCorner">🎀</span>
+  <div class="badge-tema" id="badgeTema"></div>
+  <div class="vinheta" id="vinheta" style="display:none"></div>
+  <div class="q-text" id="qText"></div>
+  <div class="options" id="options"></div>
+  <div class="explanation" id="explanation"></div>
+  <div class="feedback-dontknow" id="feedbackDontknow">📖 Marcada para aprender</div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;justify-content:space-between;align-items:center">
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-ghost" onclick="fireParticles(this,false,'white');prevQuestion()">← Anterior</button>
+      <button class="btn btn-ghost" onclick="fireParticles(this,false,'white');resetQuestion()">↺ Resetear</button>
+      <button class="btn btn-ghost" onclick="fireParticles(this,false,'white');revealAnswer()">👁 Ver respuesta</button>
+      <button class="btn btn-purple" onclick="fireParticles(this,false,'white');dontKnow()">🤍 No sé</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span id="qCounter" style="color:var(--muted);font-size:0.85rem"></span>
+      <button class="btn btn-primary" onclick="fireParticles(this,true,'pink');nextQuestion()">Siguiente →</button>
+    </div>
+  </div>
+</div></div></div>
+<div class="screen" id="screenResults">
+<div class="container">
+<div class="card-wrap" style="margin-bottom:20px">
+  <span class="corner-emoji" id="resCorner">🌸</span>
+  <div class="ring-wrap">
+    <svg width="140" height="140" viewBox="0 0 140 140">
+      <circle cx="70" cy="70" r="58" fill="none" stroke="var(--border)" stroke-width="10"/>
+      <circle id="ringCircle" cx="70" cy="70" r="58" fill="none" stroke="url(#rg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="364.4" stroke-dashoffset="364.4" transform="rotate(-90 70 70)" style="transition:stroke-dashoffset 1s ease"/>
+      <defs><linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#a78bfa"/></linearGradient></defs>
+      <text id="ringPct" x="70" y="76" text-anchor="middle" font-family="'Playfair Display',serif" font-size="26" font-weight="900" fill="var(--text)">0%</text>
+    </svg>
+  </div>
+  <div class="res-emoji" id="resEmoji">🌸</div>
+  <div class="res-title" id="resTitle">Resultado</div>
+  <div class="res-sub" id="resSub"></div>
+  <div class="tab-cards">
+    <div class="tab-card tab-green" id="tabCardCorrect" onclick="showTab('correct',this)"><span class="tab-emoji">🌸</span><div class="tab-count" id="countCorrect">0</div><div class="tab-label">Aciertos</div></div>
+    <div class="tab-card tab-red" id="tabCardWrong" onclick="showTab('wrong',this)"><span class="tab-emoji">🫧</span><div class="tab-count" id="countWrong">0</div><div class="tab-label">Errores</div></div>
+    <div class="tab-card tab-purple" id="tabCardLearn" onclick="showTab('learn',this)"><span class="tab-emoji">📖</span><div class="tab-count" id="countLearn">0</div><div class="tab-label">Aprender</div></div>
+  </div>
+  <div class="tab-content" id="tabCorrect"><div class="tab-top-btn"><button class="btn btn-ghost" style="border-color:rgba(52,211,153,0.4);color:var(--green)" onclick="fireParticles(this,false,'white');window.scrollTo({top:0,behavior:'smooth'})">↑ Ver puntuación</button></div><div id="listCorrect"></div></div>
+  <div class="tab-content" id="tabWrong"><div class="tab-top-btn"><button class="btn btn-ghost" style="border-color:rgba(248,113,113,0.4);color:var(--red)" onclick="fireParticles(this,false,'white');window.scrollTo({top:0,behavior:'smooth'})">↑ Ver puntuación</button></div><div id="listWrong"></div></div>
+  <div class="tab-content" id="tabLearn"><div class="tab-top-btn"><button class="btn btn-ghost" style="border-color:rgba(167,139,250,0.4);color:var(--purple)" onclick="fireParticles(this,false,'white');window.scrollTo({top:0,behavior:'smooth'})">↑ Ver puntuación</button></div><div id="listLearn"></div></div>
+  <div class="res-footer-btns">
+    <button class="btn btn-ghost" onclick="fireParticles(this,false,'white');resetAll()">↺ Rehacer quiz</button>
+    <button class="btn btn-primary" onclick="fireParticles(this,true,'pink');resetAll()">🎀 Nuevo quiz</button>
+  </div>
+</div></div></div>
+<footer>By: Anatomía II 🎀</footer>
+<script>
+const ALL_QUESTIONS=[
+{tema:"Sistema Urinario",seccion:"Objetiva",vinheta:null,text:"¿Cuál es la longitud, ancho y espesor del riñón según los datos del slide?",options:["8-10 cm × 5 cm × 2-3 cm","12-15 cm × 6 cm × 3-4 cm","10-12 cm × 6 cm × 3-4 cm","10-12 cm × 5 cm × 2-3 cm","8-10 cm × 6 cm × 4-5 cm"],answer:2,explanation:"El riñón mide <strong>10-12 cm de longitud, 6 cm de ancho y 3-4 cm de espesor</strong>. Pesa 170 g. Se extiende desde D12 hasta L3. El riñón izquierdo es más elevado que el derecho. Slide 7 — Clase 17."},
+{tema:"Configuración Externa",seccion:"Objetiva",vinheta:null,text:"El riñón derecho se proyecta más bajo que el izquierdo debido a:",options:["Que el riñón izquierdo está más adelante","Al peso propio del riñón derecho que es mayor","La presencia del hígado que lo desplaza hacia abajo","La inserción del uréter derecho que tracciona el riñón","Que el riñón derecho tiene mayor número de pirámides"],answer:2,explanation:"La proyección del riñón derecho es <strong>más baja que la del izquierdo</strong> por la presencia del <strong>hígado</strong>, que ocupa el espacio suprarrenal derecho y desplaza el riñón hacia abajo. Slide 7 — Clase 17."},
+{tema:"Parénquima Renal",seccion:"Objetiva",vinheta:null,text:"Las columnas renales de Bertin son:",options:["Prolongaciones del tejido medular entre las pirámides de Malpighi","Prolongaciones de la corteza renal que se proyectan entre las pirámides de Malpighi","Extensiones de las pirámides hacia la corteza","Conductos colectores que conectan los cálices con la pelvis","Tejido conectivo del seno renal entre los cálices"],answer:1,explanation:"Las <strong>columnas de Bertin</strong> son <strong>prolongaciones de la CORTEZA renal</strong> que se proyectan entre las pirámides de Malpighi hacia el seno renal. NO son tejido medular. Este error es clásico en exámenes. Slide 11 — Clase 17."},
+{tema:"Hilio Renal",seccion:"Objetiva",vinheta:null,text:"En el hilio renal, la disposición de estructuras de adelante hacia atrás es:",options:["Arteria renal, vena renal, pelvis renal","Pelvis renal, vena renal, arteria renal","Vena renal, arteria renal, pelvis renal","Arteria renal, pelvis renal, vena renal","Pelvis renal, arteria renal, vena renal"],answer:2,explanation:"De <strong>adelante → atrás</strong>: <strong>Vena renal → Arteria renal → Pelvis renal</strong>. De <strong>arriba → abajo</strong>: Arteria → Vena → Pelvis. Slide 13 — Clase 17."},
+{tema:"Hilio Renal",seccion:"Objetiva",vinheta:null,text:"En el hilio renal, la disposición de arriba hacia abajo es:",options:["Vena renal, arteria renal, pelvis renal","Arteria renal, vena renal, pelvis renal","Pelvis renal, arteria renal, vena renal","Vena renal, pelvis renal, arteria renal","Arteria renal, pelvis renal, vena renal"],answer:1,explanation:"De <strong>arriba → abajo</strong>: <strong>Arteria renal → Vena renal → Pelvis renal</strong>. De adelante → atrás: Vena → Arteria → Pelvis. Mnemónico: A-V-P (de arriba a abajo). Slide 13 — Clase 17."},
+{tema:"Fascias Renales",seccion:"Objetiva",vinheta:null,text:"La hoja posterior de la fascia renal (más gruesa y resistente) se denomina:",options:["Fascia de Gerota","Fascia transversalis","Fascia de Zuckerkandl","Fascia de Gerlach","Fascia de coalescencia"],answer:2,explanation:"La <strong>hoja posterior</strong> de la fascia renal es la <strong>fascia de Zuckerkandl</strong>, más gruesa y resistente. La <strong>hoja anterior</strong> es la <strong>fascia de Gerota</strong>, delgada. Slide 14 — Clase 17."},
+{tema:"Fascias Renales",seccion:"Objetiva",vinheta:null,text:"La hoja anterior de la fascia renal (fascia de Gerota) se caracteriza por ser:",options:["Más gruesa y resistente que la posterior","Delgada, reforzada por las fascias de coalescencia del peritoneo parietal posterior","Igual de gruesa que la hoja de Zuckerkandl","Una fascia completamente independiente del peritoneo","La misma que la fascia transversalis"],answer:1,explanation:"La <strong>fascia de Gerota</strong> (hoja anterior) es <strong>delgada</strong> y está <strong>reforzada por las fascias de coalescencia del peritoneo parietal posterior</strong>. La hoja posterior (Zuckerkandl) es más gruesa. Slide 14 — Clase 17."},
+{tema:"Relaciones Renales Posteriores",seccion:"Objetiva",vinheta:null,text:"Las relaciones posteriores del riñón incluyen los siguientes músculos. De afuera hacia adentro:",options:["Psoas mayor, cuadrado del lumbar, transverso del abdomen","Cuadrado del lumbar, psoas mayor, transverso del abdomen","Transverso del abdomen, cuadrado del lumbar, psoas mayor","Iliopsoas, cuadrado del lumbar, diafragma","Cuadrado del lumbar, transverso, iliopsoas"],answer:2,explanation:"De <strong>afuera → adentro</strong>: <strong>músculo transverso del abdomen → cuadrado del lumbar → psoas mayor</strong>. Además: diafragma (superior), fascia ilíaca, 12ª costilla. Slide 17 — Clase 17 / Prova P2."},
+{tema:"Relaciones Riñón Derecho",seccion:"Objetiva",vinheta:null,text:"Las relaciones anteriores del riñón DERECHO incluyen:",options:["Bazo, cuerpo y cola del páncreas, colon transverso","Hígado (superior), flexura cólica derecha (inferior), duodeno (medial)","Estómago (superior), bazo, páncreas, asas delgadas","Hígado, colon descendente y flexura esplénica","Glándula suprarrenal, páncreas y bazo"],answer:1,explanation:"El riñón <strong>derecho</strong> se relaciona anteriormente con: <strong>hígado</strong> (superior, impresión renal en el lóbulo derecho), <strong>flexura cólica derecha</strong> (inferior) y <strong>duodeno</strong> (medial, porción descendente). Slide 20 — Clase 17."},
+{tema:"Relaciones Riñón Izquierdo",seccion:"Objetiva",vinheta:null,text:"Las relaciones anteriores del riñón IZQUIERDO son:",options:["Hígado (superior), duodeno (medial), colon ascendente (lateral)","Bazo, cuerpo y cola del páncreas, colon transverso y flexura cólica izquierda, asas delgadas (inferior)","Hígado (superior), vesícula biliar, flexura hepática del colon","Estómago (superior), bazo (lateral), asas delgadas (inferior) únicamente","Bazo, cabeza del páncreas, colon transverso"],answer:1,explanation:"El riñón <strong>izquierdo</strong> se relaciona con: <strong>bazo</strong> (anterolateral superior), <strong>cuerpo y cola del páncreas</strong>, <strong>colon transverso y flexura esplénica</strong>, <strong>asas delgadas</strong> (inferior, por la fascia renal). Slide 22 — Clase 17."},
+{tema:"La Nefrona",seccion:"Objetiva",vinheta:null,text:"¿Cuál es la unidad funcional del riñón y cuántas hay aproximadamente por riñón?",options:["El lóbulo renal; hay 9 por riñón","La pirámide de Malpighi; hay entre 8 y 18 por riñón","La nefrona; hay aproximadamente 1,25 millones por riñón","El glomérulo; hay 2 millones por riñón","El túbulo colector; hay 300.000 por riñón"],answer:2,explanation:"La <strong>nefrona</strong> es la unidad estructural y funcional del riñón. Hay aproximadamente <strong>1,25 millones de nefronas</strong> por riñón. Está compuesta por la cápsula de Bowman, túbulos contorneados proximal y distal, asa de Henle y túbulo colector. Slide 28 — Clase 17."},
+{tema:"Estructura de la Nefrona",seccion:"Objetiva",vinheta:null,text:"Las estructuras de la nefrona en orden son:",options:["Glomérulo → asa de Henle → cápsula de Bowman → túbulo colector","Cápsula de Bowman → túbulo contorneado proximal → asa de Henle → túbulo contorneado distal → túbulo colector","Cápsula de Bowman → túbulo colector → asa de Henle → túbulo contorneado distal","Túbulo contorneado proximal → cápsula de Bowman → asa de Henle → túbulo colector","Glomérulo → cápsula de Bowman → túbulo colector → asa de Henle"],answer:1,explanation:"La nefrona contiene en orden: <strong>Cápsula de Bowman → Túbulo contorneado proximal → Asa de Henle → Túbulo contorneado distal → Túbulo colector</strong>. Slide 28 — Clase 17."},
+{tema:"Vascularización Renal",seccion:"Objetiva",vinheta:null,text:"La arteria renal DERECHA, en su trayecto, pasa:",options:["Por delante de la vena cava inferior, por detrás de la vena renal derecha","Por detrás de la vena cava inferior, en general por detrás de la vena renal derecha","Por delante de la aorta abdominal, por detrás del páncreas","Por detrás de la arteria mesentérica superior, por delante de la VCI","Por delante de la vena cava inferior, por delante de la vena renal derecha"],answer:1,explanation:"La arteria renal derecha pasa <strong>por detrás de la vena cava inferior</strong> y en general se sitúa <strong>por detrás de la vena renal derecha</strong>. Mide 3-5 cm y tiene 4-7 mm de diámetro. Slide 34 — Clase 17."},
+{tema:"Vascularización Renal",seccion:"Objetiva",vinheta:null,text:"La vena renal IZQUIERDA se caracteriza por:",options:["Ser más corta que la derecha y pasar por detrás de la aorta","Ser más larga que la derecha, pasar por delante de la aorta abdominal y debajo de la AMS","Pasar por detrás de la VCI y recibir la vena gonadal derecha","Ser igual de larga que la derecha y pasar por delante de la AMS","Pasar por detrás de la arteria mesentérica superior"],answer:1,explanation:"La vena renal <strong>izquierda</strong> es <strong>más larga</strong> que la derecha. Pasa por <strong>delante de la aorta abdominal</strong> y <strong>debajo de la arteria mesentérica superior</strong>. Recibe las venas suprarrenal y gonadal izquierdas. Slide 31 — Clase 17."},
+{tema:"Arco Perirrenal",seccion:"Objetiva",vinheta:null,text:"El arco arterial perirrenal (capsular) está formado por todas las siguientes arterias EXCEPTO:",options:["Arterias renales","Arterias gonadales (testiculares u ováricas)","Arterias lumbares","Arterias cólicas superiores","Arterias frénicas inferiores"],answer:3,explanation:"El arco arterial perirrenal está formado por: arterias <strong>renales, gonadales, lumbares, frénicas</strong> y suprarrenales. Las <strong>arterias cólicas superiores</strong> son ramas de la mesentérica superior destinadas al colon — NO forman parte del arco perirrenal. Prova P2 Q11."},
+{tema:"Parénquima — Lóbulo Renal",seccion:"Objetiva",vinheta:null,text:"¿Cuántos lóbulos renales tiene aproximadamente cada riñón y cómo está compuesto cada lóbulo?",options:["12 lóbulos; cada uno formado por 2 pirámides + corteza circundante","9 lóbulos; cada uno compuesto por una pirámide rodeada por corteza renal","7 lóbulos; cada uno con una pirámide + 2 columnas de Bertin","18 lóbulos; cada uno formado solo por las pirámides de Malpighi","9 lóbulos; cada uno compuesto solo por tejido medular"],answer:1,explanation:"Cada riñón tiene alrededor de <strong>9 lóbulos renales</strong>. Cada lóbulo está compuesto por <strong>una pirámide rodeada por corteza renal</strong> (incluidas las columnas de Bertin). Slide 11 — Clase 17."},
+{tema:"Caso Clínico — Hilio",seccion:"Caso Clínico",vinheta:"Durante la extracción del riñón de un paciente, usted observa las estructuras del hilio renal.",text:"¿Cuál de las siguientes estructuras se encontraría en posición más SUPERIOR en el hilio renal?",options:["Cálices mayores","Pelvis renal","Vena renal","Arteria renal","Uréter"],answer:3,explanation:"De <strong>arriba → abajo</strong> en el hilio renal: <strong>Arteria renal</strong> (más superior) → Vena renal → Pelvis renal. La arteria siempre está más superior. Mnemónico: A-V-P de arriba a abajo. Prova P2 / Cuestionario."},
+{tema:"Sistema Urinario",seccion:"Objetiva",vinheta:null,text:"Los riñones se localizan en la región retroperitoneal. Su extensión vertical va desde:",options:["T10 hasta L2","D10 hasta L2","D12 hasta L3","T12 hasta L5","L1 hasta L4"],answer:2,explanation:"Los riñones se extienden desde el nivel de la <strong>última vértebra dorsal (D12)</strong> hasta la <strong>tercera vértebra lumbar (L3)</strong>. Su eje mayor está orientado de arriba hacia abajo y de adentro hacia afuera. Slide 7 — Clase 17."},
+{tema:"Cápsula Adiposa",seccion:"Objetiva",vinheta:null,text:"El espacio perirrenal (entre la cápsula fibrosa y la fascia renal) está ocupado por:",options:["Tejido fibroso denso denominado fascia de coalescencia","Grasa perirrenal, denominada cápsula adiposa del riñón","Tejido linfático y vasos perirrenales únicamente","El plexo renal nervioso y las arterias segmentarias","Grasa pararrenal, que es la misma que la cápsula adiposa"],answer:1,explanation:"El espacio perirrenal está ocupado por la <strong>grasa perirrenal</strong>, denominada <strong>cápsula adiposa del riñón</strong>. Esta grasa está entre la cápsula fibrosa del riñón y la fascia renal. La grasa pararrenal es diferente (está fuera de la fascia renal). Slide 16 — Clase 17."},
+{tema:"Inervación Renal",seccion:"Objetiva",vinheta:null,text:"La inervación renal proviene principalmente de:",options:["Nervio vago y plexo braquial únicamente","Ganglios aorticorrenales, plexo renal, nervios esplácnicos mayor y menor, plexo celíaco","Solo del plexo hipogástrico y nervio ciático","Nervio frénico y ganglios cervicales superiores","Plexo celíaco exclusivamente, sin participación de nervios esplácnicos"],answer:1,explanation:"Los riñones tienen inervación abundante proveniente de: <strong>ganglios aorticorrenales, ganglios renales, plexo renal, nervios esplácnicos mayor y menor, plexo celíaco, ganglio mesentérico superior</strong> y a veces del tronco simpático lumbar. Los nervios siguen a la arteria renal. Slide 38 — Clase 17."}
+];
+
+
+const LESSONS=[
+{title:"Sistema Urinario y Dimensiones Renales",slideRef:"Slide 4-7, Clase 17",html:`<span class="aula-title">Riñones — Generalidades</span><ul><li><strong>Longitud:</strong> 10-12 cm</li><li><strong>Ancho:</strong> 6 cm</li><li><strong>Espesor:</strong> 3-4 cm</li><li><strong>Peso:</strong> 170 g</li><li><strong>Forma:</strong> poroto/habichuela</li><li>Se extienden de D12 a L3</li><li>Órganos retroperitoneales (situación bilateralmente paravertebral)</li></ul><div class="dica-prova">🎯 Riñón IZQUIERDO más elevado. Riñón DERECHO más bajo (por el hígado).</div><div class="slide-ref">🪷 Slide 7, Clase 17</div>`},
+{title:"Posición Relativa de los Riñones",slideRef:"Slide 7, Clase 17",html:`<span class="aula-title">Proyección de los Riñones</span><ul><li>Riñón <strong>izquierdo:</strong> más elevado (sin obstáculo hepático)</li><li>Riñón <strong>derecho:</strong> más bajo (desplazado por el hígado)</li><li>Eje mayor: de arriba-adentro → abajo-afuera</li></ul><div class="dica-prova">🎯 Clínica: El hígado desplaza el riñón derecho. Por eso el izquierdo está más arriba. Esto explica también las relaciones anatómicas diferentes de cada riñón.</div><div class="slide-ref">🪷 Slide 7, Clase 17</div>`},
+{title:"Columnas de Bertin",slideRef:"Slide 11, Clase 17",html:`<span class="aula-title">Configuración Interna del Riñón</span><ul><li><strong>Corteza renal:</strong> capa externa periférica</li><li><strong>Columnas de Bertin:</strong> prolongaciones de la CORTEZA entre las pirámides</li><li><strong>Médula renal:</strong> pirámides de Malpighi (8-18)</li><li>Papila renal → cáliz menor → cáliz mayor → pelvis renal → uréter</li></ul><div class="dica-prova">🎯 Bertin = CORTEZA (NO médula). Error clásico de examen decir que son prolongaciones de la médula.</div><div class="slide-ref">🪷 Slide 11, Clase 17</div>`},
+{title:"Hilio Renal — Disposición A-P",slideRef:"Slide 13, Clase 17",html:`<span class="aula-title">Hilio Renal — Adelante → Atrás</span><ul><li><strong>Vena renal</strong> (más anterior)</li><li><strong>Arteria renal</strong> (media)</li><li><strong>Pelvis renal</strong> (más posterior)</li></ul><div class="dica-prova">🎯 Mnemónico de AP (Adelante → atrás): V-A-P = Vena, Arteria, Pelvis. De arriba→abajo: A-V-P = Arteria, Vena, Pelvis.</div><div class="slide-ref">🪷 Slide 13, Clase 17</div>`},
+{title:"Hilio Renal — Disposición Superior-Inferior",slideRef:"Slide 13, Clase 17",html:`<span class="aula-title">Hilio Renal — Arriba → Abajo</span><ul><li><strong>Arteria renal</strong> (más superior)</li><li><strong>Vena renal</strong> (media)</li><li><strong>Pelvis renal</strong> (más inferior)</li></ul><div class="dica-prova">🎯 En cirugía renal: primero se liga la ARTERIA (para evitar congestión). Orden quirúrgico: arteria → vena → uréter. La arteria está más arriba en el hilio.</div><div class="slide-ref">🪷 Slide 13, Clase 17</div>`},
+{title:"Fascias Renales",slideRef:"Slide 14, Clase 17",html:`<span class="aula-title">Fascia Renal — Gerota y Zuckerkandl</span><ul><li><strong>Hoja anterior = fascia de Gerota:</strong> delgada, reforzada por fascias de coalescencia</li><li><strong>Hoja posterior = fascia de Zuckerkandl:</strong> más gruesa y resistente</li><li>Cápsula adiposa (grasa perirrenal) entre cápsula fibrosa y fascia renal</li></ul><div class="dica-prova">🎯 Zuckerkandl = POSTERIOR, más gruesa. Gerota = anterior, delgada. La que envuelve el riñón HACIA ATRÁS es la de Zuckerkandl.</div><div class="slide-ref">🪷 Slide 14, Clase 17</div>`},
+{title:"Fascia de Gerota",slideRef:"Slide 14, Clase 17",html:`<span class="aula-title">Fascia de Gerota (Anterior)</span><ul><li>Hoja ANTERIOR de la fascia renal</li><li>Delgada</li><li>Reforzada por las fascias de coalescencia del peritoneo parietal posterior</li><li>Separa el riñón de los órganos anteriores</li></ul><div class="dica-prova">🎯 Gerota = anterior = delgada. Zuckerkandl = posterior = gruesa. Asociación: G = anterior, Z = posterior (orden alfabético inverso → truco).</div><div class="slide-ref">🪷 Slide 14, Clase 17</div>`},
+{title:"Relaciones Posteriores del Riñón",slideRef:"Slide 17, Clase 17",html:`<span class="aula-title">Relaciones Posteriores — Ambos Riñones</span><ul><li>Arriba: <strong>diafragma</strong></li><li>Abajo (de afuera → adentro): <strong>transverso → cuadrado lumbar → psoas mayor</strong></li><li>También: fascia ilíaca, 12ª costilla, paquete vasculonervioso intercostal</li></ul><div class="dica-prova">🎯 De afuera a adentro: Transverso — Cuadrado Lumbar — Psoas. Pregunta frecuente: "¿cuál está más medial?" = psoas mayor.</div><div class="slide-ref">🪷 Slide 17, Clase 17</div>`},
+{title:"Relaciones Anteriores del Riñón Derecho",slideRef:"Slide 20, Clase 17",html:`<span class="aula-title">Riñón Derecho — Relaciones Anteriores</span><ul><li><strong>Superior:</strong> hígado (impresión renal en lóbulo derecho)</li><li><strong>Inferior:</strong> flexura cólica derecha (hepática)</li><li><strong>Medial (hilio):</strong> duodeno (porción descendente)</li></ul><div class="dica-prova">🎯 Riñón DERECHO → hígado + duodeno + colon ascendente/flexura derecha. Riñón IZQUIERDO → bazo + páncreas + colon transverso.</div><div class="slide-ref">🪷 Slide 20, Clase 17</div>`},
+{title:"Relaciones Anteriores del Riñón Izquierdo",slideRef:"Slide 22, Clase 17",html:`<span class="aula-title">Riñón Izquierdo — Relaciones Anteriores</span><ul><li><strong>Superior:</strong> bazo (cara anterior y borde lateral)</li><li><strong>Medio superior:</strong> cuerpo y cola del páncreas</li><li><strong>Medio:</strong> colon transverso y flexura cólica izquierda (esplénica)</li><li><strong>Inferior:</strong> asas delgadas (por la fascia renal)</li></ul><div class="dica-prova">🎯 Riñón IZQ → BAZO + PÁNCREAS (cuerpo y cola) + colon transverso + asas. El estómago NO está directamente en contacto (está separado por la transcavidad).</div><div class="slide-ref">🪷 Slide 22, Clase 17</div>`},
+{title:"La Nefrona",slideRef:"Slide 28, Clase 17",html:`<span class="aula-title">La Nefrona — Unidad Funcional</span><ul><li>~<strong>1,25 millones por riñón</strong></li><li><strong>Estructuras:</strong> Cápsula de Bowman → Túbulo contorneado proximal → Asa de Henle → Túbulo contorneado distal → Túbulo colector</li><li>La filtración ocurre en el corpúsculo renal (Bowman + glomérulo)</li></ul><div class="dica-prova">🎯 Función: filtra 180 L/día de plasma; solo 1-2 L se excretan como orina. El 99% se reabsorbe en los túbulos.</div><div class="slide-ref">🪷 Slide 28, Clase 17</div>`},
+{title:"Componentes de la Nefrona en Orden",slideRef:"Slide 28, Clase 17",html:`<span class="aula-title">Orden de la Nefrona</span><ul><li>1. <strong>Cápsula de Bowman</strong> (+ glomérulo = corpúsculo renal)</li><li>2. <strong>Túbulo contorneado proximal</strong> — reabsorción</li><li>3. <strong>Asa de Henle</strong> — concentración de orina</li><li>4. <strong>Túbulo contorneado distal</strong> — regulación ácido-base</li><li>5. <strong>Túbulo colector</strong> — acción de ADH</li></ul><div class="dica-prova">🎯 Mnemónico: "Bowman ProxiMAL ASa DisTAL COlector" = B-P-A-D-C. La ADH actúa en el túbulo COLECTOR.</div><div class="slide-ref">🪷 Slide 28, Clase 17</div>`},
+{title:"Arteria Renal Derecha",slideRef:"Slide 34, Clase 17",html:`<span class="aula-title">Arteria Renal Derecha</span><ul><li>Origen: cara derecha de la aorta, nivel L1 (debajo del origen de la AMS)</li><li>Longitud: 3-5 cm; diámetro: 4-7 mm</li><li>Pasa <strong>por detrás de la VCI</strong></li><li>En general, por detrás de la vena renal derecha</li></ul><div class="dica-prova">🎯 La arteria renal DERECHA pasa detrás de la VCI. La vena renal IZQUIERDA pasa delante de la aorta. Confundir esto es error clásico.</div><div class="slide-ref">🪷 Slide 34, Clase 17</div>`},
+{title:"Vena Renal Izquierda",slideRef:"Slide 31, Clase 17",html:`<span class="aula-title">Vena Renal Izquierda</span><ul><li>Más <strong>larga</strong> que la derecha</li><li>Pasa <strong>por delante de la aorta abdominal</strong></li><li>Pasa <strong>debajo de la arteria mesentérica superior</strong></li><li>Recibe: vena suprarrenal izquierda + vena gonadal izquierda</li></ul><div class="dica-prova">🎯 Clínica: "Síndrome del cascanueces" = compresión de la vena renal izquierda entre la aorta y la AMS → hematuria izquierda.</div><div class="slide-ref">🪷 Slide 31, Clase 17</div>`},
+{title:"Arco Perirrenal",slideRef:"Prova P2 Q11",html:`<span class="aula-title">Arco Arterial Perirrenal (Capsular)</span><ul><li>Formado por anastomosis de: <strong>arterias renales + gonadales + lumbares + frénicas</strong> (inferiores)</li><li>Irriga la cápsula adiposa y fibrosa del riñón</li><li><strong>NO incluye las cólicas</strong> (son ramas mesentéricas para el colon)</li></ul><div class="dica-prova">🎯 Las cólicas van al COLON, no al riñón. Las renales, gonadales, lumbares y frénicas sí forman el arco perirrenal.</div><div class="slide-ref">🪷 Prova P2 Q11</div>`},
+{title:"Lóbulo Renal",slideRef:"Slide 11, Clase 17",html:`<span class="aula-title">Lóbulo Renal</span><ul><li>~<strong>9 lóbulos renales</strong> por riñón</li><li>Cada lóbulo = <strong>1 pirámide</strong> rodeada por <strong>corteza renal</strong></li><li>Las columnas de Bertin son los septos entre lóbulos (corteza)</li></ul><div class="dica-prova">🎯 Pirámide + corteza circundante = 1 lóbulo. Riñón tiene ~9 lóbulos. No confundir lóbulo renal con pirámide.</div><div class="slide-ref">🪷 Slide 11, Clase 17</div>`},
+{title:"Hilio Renal — Caso Clínico",slideRef:"Prova P2",html:`<span class="aula-title">Hilio Renal en Cirugía</span><ul><li><strong>Arriba → abajo:</strong> Arteria → Vena → Pelvis</li><li><strong>Adelante → atrás:</strong> Vena → Arteria → Pelvis</li><li>En nefrectomía: se liga primero la <strong>arteria</strong>, luego la vena, luego el uréter</li></ul><div class="dica-prova">🎯 La ARTERIA es la estructura más SUPERIOR del hilio. Esto es lo que más se pregunta en los exámenes clínicos.</div><div class="slide-ref">🪷 Prova P2 / Cuestionario</div>`},
+{title:"Extensión Vertical del Riñón",slideRef:"Slide 7, Clase 17",html:`<span class="aula-title">Localización Vertebral del Riñón</span><ul><li>Se extienden de <strong>D12 a L3</strong></li><li>Eje mayor: de arriba-adentro → abajo-afuera</li><li>Órganos retroperitoneales primarios</li></ul><div class="dica-prova">🎯 D12 a L3 = extensión vertical del riñón. El nivel de la 1ª costilla es el límite superior del riñón (en la cara posterior el diafragma lo protege).</div><div class="slide-ref">🪷 Slide 7, Clase 17</div>`},
+{title:"Cápsula Adiposa del Riñón",slideRef:"Slide 16, Clase 17",html:`<span class="aula-title">Grasa Perirrenal (Cápsula Adiposa)</span><ul><li>Ocupa el <strong>espacio perirrenal</strong> (entre cápsula fibrosa y fascia renal)</li><li>Denominada <strong>cápsula adiposa del riñón</strong></li><li>La grasa PARARRENAL está fuera de la fascia renal (diferente)</li></ul><div class="dica-prova">🎯 Perirrenal (dentro de la fascia) ≠ pararrenal (fuera de la fascia). La cápsula adiposa es la grasa perirrenal que protege el riñón.</div><div class="slide-ref">🪷 Slide 16, Clase 17</div>`},
+{title:"Inervación Renal",slideRef:"Slide 38, Clase 17",html:`<span class="aula-title">Inervación de los Riñones</span><ul><li>Plexos aorticorrenales y renales</li><li>Nervios esplácnicos mayor y menor</li><li>Plexo celíaco</li><li>Ganglio mesentérico superior</li><li>A veces: tronco simpático lumbar</li><li>Los nervios siguen a la arteria renal → penetran por el hilio</li></ul><div class="dica-prova">🎯 La inervación renal es abundante y autonómica (simpática). El dolor renal se refiere al flanco y la región lumbar (nervios esplácnicos).</div><div class="slide-ref">🪷 Slide 38, Clase 17</div>`}
+];
+
+
+let current=0,answers=[],returnTab=null;
+const CE=['🎀','🫧','🪷','💉','🌸','✨'];
+function initAnswers(){answers=ALL_QUESTIONS.map(()=>({chosen:null,revealed:false,dontknow:false}))}
+function initBows(){
+  [{w:400,h:300,t:5,l:60,c:'rgba(244,114,182,0.12)',dur:'8s',delay:'0s'},{w:350,h:350,t:60,l:5,c:'rgba(167,139,250,0.1)',dur:'11s',delay:'2s'},{w:300,h:400,t:30,l:70,c:'rgba(251,113,133,0.08)',dur:'9s',delay:'1s'},{w:500,h:250,t:80,l:30,c:'rgba(196,181,253,0.09)',dur:'13s',delay:'3s'},{w:280,h:280,t:45,l:50,c:'rgba(244,114,182,0.07)',dur:'10s',delay:'4s'}].forEach(o=>{const d=document.createElement('div');d.className='orb';d.style.cssText=`width:${o.w}px;height:${o.h}px;top:${o.t}%;left:${o.l}%;background:${o.c};--dur:${o.dur};--delay:${o.delay};--op:1`;document.body.appendChild(d)});
+  ['🎀','🫧','🌸','✨','🪷','💉','🎀','🌸','✨','🫧','🪷','💉','🎀'].forEach((e,i)=>{const d=document.createElement('div');d.className='emoji-float';const sz=18+Math.floor(Math.random()*30);d.style.cssText=`top:${5+Math.random()*90}%;left:${2+Math.random()*96}%;--sz:${sz}px;--op:${0.08+Math.random()*0.12};--dur:${(12+Math.random()*10).toFixed(1)}s;--delay:${(Math.random()*6).toFixed(1)}s;--r0:${[-5,-15,8,-22,12,-5,18,-10,25,-8,15,-20,5][i]}deg;--r1:${[10,5,-12,15,-18,10,-5,20,-15,12,-8,25,-10][i]}deg;--r2:${[-5,20,-8,10,-10,15,8,-15,20,-5,18,-12,15][i]}deg`;d.textContent=e;document.body.appendChild(d)});
+  for(let i=0;i<9;i++){const d=document.createElementNS('http://www.w3.org/2000/svg','svg');d.setAttribute('width','14');d.setAttribute('height','14');d.setAttribute('viewBox','0 0 14 14');d.classList.add('sparkle-svg');const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d','M7 0L8.2 5.8 14 7 8.2 8.2 7 14 5.8 8.2 0 7 5.8 5.8 7 0Z');p.setAttribute('fill','#f472b6');d.appendChild(p);d.style.cssText=`top:${Math.random()*100}%;left:${Math.random()*100}%;--dur:${(2+Math.random()*3).toFixed(1)}s;--delay:${(Math.random()*4).toFixed(1)}s;opacity:0`;document.body.appendChild(d)}
+  for(let i=0;i<10;i++){const d=document.createElement('div');d.className='diamond';d.style.cssText=`top:${Math.random()*100}%;left:${Math.random()*100}%;--dur:${(6+Math.random()*8).toFixed(1)}s;--delay:${(Math.random()*5).toFixed(1)}s`;document.body.appendChild(d)}
+}
+function fireParticles(btn,isCorrect,palette){
+  const p={correct:{colors:['#34d399','#6ee7b7'],n:16},wrong:{colors:['#f87171','#fca5a5'],n:10},white:{colors:['#fdf2f8','#fbb6ce'],n:10},pink:{colors:['#f472b6','#fb7185','#fbb6ce'],n:12},'tab-correct':{colors:['#f472b6','#34d399'],n:14},'tab-wrong':{colors:['#f87171','#fb7185'],n:14},'tab-learn':{colors:['#a78bfa','#f472b6'],n:14}}[palette]||{colors:['#fdf2f8'],n:10};
+  btn.style.setProperty('--gc',p.colors[0]);btn.style.animation='glowPulse 0.4s ease';setTimeout(()=>{btn.style.animation=''},500);
+  const rect=btn.getBoundingClientRect();
+  for(let i=0;i<p.n;i++){const el=document.createElement('div');const a=Math.random()*Math.PI*2;const dist=40+Math.random()*60;const dur=(0.5+Math.random()*0.5).toFixed(2)+'s';const color=p.colors[Math.floor(Math.random()*p.colors.length)];const sz=3+Math.random()*4;el.style.cssText=`position:fixed;left:${rect.left+Math.random()*rect.width}px;top:${rect.top+Math.random()*rect.height}px;width:${sz}px;height:${sz}px;border-radius:50%;background:${color};box-shadow:0 0 4px ${color};pointer-events:none;z-index:9999;--px:${Math.cos(a)*dist}px;--py:${Math.sin(a)*dist}px;animation:particleFly ${dur} ease forwards`;document.body.appendChild(el);setTimeout(()=>el.remove(),700)}
+}
+function startQuiz(){initAnswers();current=0;returnTab=null;showScreen('screenQuestion');renderQuestion()}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function renderQuestion(){
+  const q=ALL_QUESTIONS[current],a=answers[current];
+  document.getElementById('qCorner').textContent=CE[current%CE.length];
+  document.getElementById('progressLabel').textContent=`Pregunta ${current+1} de ${ALL_QUESTIONS.length}`;
+  document.getElementById('progressFill').style.width=((current+1)/ALL_QUESTIONS.length*100)+'%';
+  document.getElementById('badgeSection').textContent=q.seccion;
+  document.getElementById('badgeTema').textContent=q.tema;
+  document.getElementById('qCounter').textContent=`${current+1}/${ALL_QUESTIONS.length}`;
+  const vEl=document.getElementById('vinheta');
+  if(q.vinheta){vEl.textContent=q.vinheta;vEl.style.display='block'}else{vEl.style.display='none'}
+  document.getElementById('qText').textContent=q.text;
+  const optsEl=document.getElementById('options');optsEl.innerHTML='';
+  const letters=['A','B','C','D','E'];
+  q.options.forEach((opt,i)=>{const btn=document.createElement('button');btn.className='option-btn';btn.innerHTML=`<span class="option-letter">${letters[i]}</span><span>${opt}</span>`;btn.onclick=()=>chooseOption(i,btn);optsEl.appendChild(btn)});
+  const expl=document.getElementById('explanation');expl.classList.remove('visible');expl.innerHTML='';
+  document.getElementById('feedbackDontknow').classList.remove('visible');
+  if(a.dontknow){markRevealed(q.answer);document.getElementById('feedbackDontknow').classList.add('visible');expl.innerHTML=q.explanation;expl.classList.add('visible');disableOptions()}
+  else if(a.chosen!==null){const btns=optsEl.querySelectorAll('.option-btn');if(a.chosen===q.answer){btns[a.chosen].classList.add('correct')}else{btns[a.chosen].classList.add('wrong');btns[q.answer].classList.add('correct')}expl.innerHTML=q.explanation;expl.classList.add('visible');disableOptions()}
+  else if(a.revealed){markRevealed(q.answer);expl.innerHTML=q.explanation;expl.classList.add('visible');disableOptions()}
+  updateReturnPill();
+}
+function updateReturnPill(){const pill=document.getElementById('returnPill');if(returnTab){document.getElementById('returnPillLabel').textContent={correct:'Aciertos',wrong:'Errores',learn:'Aprender'}[returnTab]||returnTab;pill.classList.add('visible')}else{pill.classList.remove('visible')}}
+function markRevealed(idx){const btns=document.getElementById('options').querySelectorAll('.option-btn');if(btns[idx])btns[idx].classList.add('revealed')}
+function disableOptions(){document.getElementById('options').querySelectorAll('.option-btn').forEach(b=>b.disabled=true)}
+function chooseOption(idx,btnEl){const q=ALL_QUESTIONS[current],a=answers[current];if(a.chosen!==null||a.revealed||a.dontknow)return;a.chosen=idx;const isCorrect=idx===q.answer;const btns=document.getElementById('options').querySelectorAll('.option-btn');disableOptions();if(isCorrect){btnEl.classList.add('correct');fireParticles(btnEl,true,'correct')}else{btnEl.classList.add('wrong');btns[q.answer].classList.add('correct');fireParticles(btnEl,false,'wrong');document.getElementById('questionCard').classList.add('card-shake');setTimeout(()=>document.getElementById('questionCard').classList.remove('card-shake'),400)}const expl=document.getElementById('explanation');expl.innerHTML=q.explanation;expl.classList.add('visible')}
+function revealAnswer(){const q=ALL_QUESTIONS[current],a=answers[current];if(a.chosen!==null||a.revealed||a.dontknow)return;a.revealed=true;markRevealed(q.answer);const expl=document.getElementById('explanation');expl.innerHTML=q.explanation;expl.classList.add('visible');disableOptions()}
+function dontKnow(){const q=ALL_QUESTIONS[current],a=answers[current];if(a.chosen!==null||a.revealed||a.dontknow)return;a.dontknow=true;markRevealed(q.answer);const expl=document.getElementById('explanation');expl.innerHTML=q.explanation;expl.classList.add('visible');disableOptions();document.getElementById('feedbackDontknow').classList.add('visible')}
+function resetQuestion(){answers[current]={chosen:null,revealed:false,dontknow:false};renderQuestion()}
+function prevQuestion(){if(current>0){current--;renderQuestion()}}
+function nextQuestion(){if(current<ALL_QUESTIONS.length-1){current++;renderQuestion()}else{showResults()}}
+function goToQuestion(idx,tab){returnTab=tab;current=idx;const a=answers[idx];if(a.chosen===null&&!a.dontknow&&!a.revealed)a.revealed=true;showScreen('screenQuestion');renderQuestion()}
+function backToResults(){const tab=returnTab;returnTab=null;showScreen('screenResults');if(tab)showTab(tab,document.getElementById('tabCard'+tab.charAt(0).toUpperCase()+tab.slice(1)))}
+function showResults(){
+  const correct=answers.filter((a,i)=>a.chosen===ALL_QUESTIONS[i].answer).length;
+  const wrong=answers.filter((a,i)=>a.chosen!==null&&a.chosen!==ALL_QUESTIONS[i].answer).length;
+  const learn=answers.filter(a=>a.dontknow).length;
+  const pct=Math.round(correct/ALL_QUESTIONS.length*100);
+  document.getElementById('countCorrect').textContent=correct;
+  document.getElementById('countWrong').textContent=wrong;
+  document.getElementById('countLearn').textContent=learn;
+  document.getElementById('ringPct').textContent=pct+'%';
+  setTimeout(()=>document.getElementById('ringCircle').style.strokeDashoffset=364.4-(pct/100)*364.4,100);
+  const emoji=pct>=80?'✨':pct>=60?'🌸':'📖';
+  const title=pct>=80?'¡Excelente!':pct>=60?'¡Buen trabajo!':'¡A estudiar más!';
+  document.getElementById('resEmoji').textContent=emoji;
+  document.getElementById('resTitle').textContent=title;
+  document.getElementById('resSub').textContent=`Acertaste ${correct} de ${ALL_QUESTIONS.length} preguntas (${pct}%)`;
+  document.getElementById('resCorner').textContent=CE[Math.floor(Math.random()*CE.length)];
+  buildTabList('listCorrect','correct');buildTabList('listWrong','wrong');buildLearnList();
+  ['tabCorrect','tabWrong','tabLearn'].forEach(id=>document.getElementById(id).classList.remove('active'));
+  ['tabCardCorrect','tabCardWrong','tabCardLearn'].forEach(id=>document.getElementById(id).classList.remove('active-tab'));
+  showScreen('screenResults');
+}
+function buildTabList(containerId,type){
+  const el=document.getElementById(containerId);el.innerHTML='';
+  ALL_QUESTIONS.forEach((q,i)=>{
+    const a=answers[i];
+    if(type==='correct'&&a.chosen!==q.answer)return;
+    if(type==='wrong'&&(a.chosen===null||a.chosen===q.answer))return;
+    const letters=['A','B','C','D','E'];
+    const isCorrect=a.chosen===q.answer;
+    const item=document.createElement('div');item.className='q-item';item.id=`item-${type}-${i}`;
+    const vH=q.vinheta?`<div class="q-vinheta">${q.vinheta}</div>`:'';
+    const chosenLabel=a.chosen!==null?`${letters[a.chosen]}: ${q.options[a.chosen]}`:'—';
+    item.innerHTML=`<div class="q-item-header" onclick="toggleItem('${type}',${i})"><span class="q-item-num">P${i+1}</span><span class="q-item-text">${q.text.substring(0,80)}${q.text.length>80?'…':''}</span><span class="q-item-chevron">▾</span></div><div class="q-item-body">${vH}<span class="chip ${isCorrect?'chip-green':'chip-red'}">Tu resp: ${chosenLabel}</span><span class="chip chip-green" style="margin-left:6px">Correcta: ${letters[q.answer]}: ${q.options[q.answer]}</span><div class="q-expl">${q.explanation}</div><button class="btn btn-ghost" style="margin-top:8px;font-size:0.8rem" onclick="fireParticles(this,false,'white');goToQuestion(${i},'${type}')">↩ Ir a esta pregunta</button></div>`;
+    el.appendChild(item);
+  });
+  if(!el.children.length)el.innerHTML='<p style="color:var(--muted);font-size:0.85rem;padding:12px 0">Sin preguntas aquí.</p>';
+}
+function buildLearnList(){
+  const el=document.getElementById('listLearn');el.innerHTML='';
+  const learn=answers.filter(a=>a.dontknow);
+  if(!learn.length){el.innerHTML='<p style="color:var(--muted);font-size:0.85rem;padding:12px 0">¡Ninguna marcada para aprender! 🎉</p>';return}
+  el.innerHTML=`<p style="color:var(--muted);font-size:0.84rem;margin-bottom:12px">${learn.length} pregunta(s) para aprender:</p>`;
+  const letters=['A','B','C','D','E'];
+  answers.forEach((a,i)=>{
+    if(!a.dontknow)return;
+    const q=ALL_QUESTIONS[i],lesson=LESSONS[i];
+    const item=document.createElement('div');item.className='q-item';item.id=`item-learn-${i}`;
+    const vH=q.vinheta?`<div class="q-vinheta">${q.vinheta}</div>`:'';
+    item.innerHTML=`<div class="q-item-header" onclick="toggleItem('learn',${i})"><span class="q-item-num">P${i+1}</span><span class="q-item-text">${q.text.substring(0,80)}${q.text.length>80?'…':''}</span><span class="q-item-chevron">▾</span></div><div class="q-item-body">${vH}<span class="chip chip-green">✓ Correcta: ${letters[q.answer]}: ${q.options[q.answer]}</span><div class="learn-aula">${lesson.html}</div><div class="slide-ref" style="margin:6px 0 10px">🪷 ${lesson.slideRef}</div><button class="btn btn-ghost" style="font-size:0.8rem;border-color:rgba(167,139,250,0.4);color:var(--light-purple)" onclick="fireParticles(this,false,'white');goToQuestion(${i},'learn')">↩ Ir a la pregunta</button></div>`;
+    el.appendChild(item);
+  });
+}
+function toggleItem(type,idx){const item=document.getElementById(`item-${type}-${idx}`);if(item)item.classList.toggle('open')}
+function showTab(tab,cardEl){
+  ['tabCorrect','tabWrong','tabLearn'].forEach(id=>document.getElementById(id).classList.remove('active'));
+  ['tabCardCorrect','tabCardWrong','tabCardLearn'].forEach(id=>document.getElementById(id).classList.remove('active-tab'));
+  document.getElementById({correct:'tabCorrect',wrong:'tabWrong',learn:'tabLearn'}[tab]).classList.add('active');
+  document.getElementById({correct:'tabCardCorrect',wrong:'tabCardWrong',learn:'tabCardLearn'}[tab]).classList.add('active-tab');
+  if(cardEl)fireParticles(cardEl,false,{'correct':'tab-correct','wrong':'tab-wrong','learn':'tab-learn'}[tab]);
+}
+function resetAll(){initAnswers();current=0;returnTab=null;['tabCorrect','tabWrong','tabLearn'].forEach(id=>document.getElementById(id).classList.remove('active'));['tabCardCorrect','tabCardWrong','tabCardLearn'].forEach(id=>document.getElementById(id).classList.remove('active-tab'));showScreen('screenStart')}
+initBows();initAnswers();
+</script>
+</body>
+</html>
